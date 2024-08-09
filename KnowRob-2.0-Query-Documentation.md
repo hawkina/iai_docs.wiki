@@ -114,3 +114,64 @@ furniture_rel_pose(Furniture, 'perceive', Pose).
 Variables:
 Result: 
 ***
+
+# Queries I would like more information to/am unsure on what exactly they do, but kinda have an intuition. Some of them are buggy or might need more testing:
+```python
+kb.prolog_client.once("findall(Room, has_type(Room, soma:'Room'), RoomList).")
+    kb.prolog_client.once("member(X,[1,2,3]).")
+    kb.prolog_client.all_solutions("member(X,[1,2,3]).")
+    kb.prolog_client.all_solutions("entry_pose(Rooms, PoseStamped).")
+    kb.prolog_client.all_solutions("middle(Rooms, PoseStamped).")
+    kb.prolog_client.once("entry_pose('kitchen', PoseStamped).")  # this works!
+    kb.prolog_client.once("entry_pose('kitchen', [Frame, Pose, Quaternion]).")  # this is better
+    kb.prolog_client.all_solutions("grasp_pose(ObjectType, Pose).")  # returns bowl = above
+    kb.prolog_client.all_solutions("has_value(Objname, Property, Value).")
+    kb.prolog_client.all_solutions("predefined_origin_location(Class, OriginLocation).")
+    kb.prolog_client.all_solutions("is_inside_of(Obj, Room).")
+    # iris ändern sich bei jedem launch
+    kb.prolog_client.all_solutions(
+        "tf:tf_get_pose('http://www.ease-crc.org/ont/SOMA.owl#Table_WDOVGYLZ', ['map', Pos, Rot]).")
+    kb.prolog_client.all_solutions(
+        "tf:tf_get_pose('http://www.ease-crc.org/ont/SOMA.owl#Table_WDOVGYLZ', ['map', Pos, Rot]).")
+    kb.prolog_client.all_solutions(
+        "has_type(Table, 'http://www.ease-crc.org/ont/SOMA.owl#DesignedHandle'), is_inside_of(Table,Room), "
+        "has_type(Room, suturo:'LivingRoom'), object_rel_pose(Table, 'perceive', Pose).")
+    # check for navigation pose to furniture for e.g. searching
+    kb.prolog_client.all_solutions(
+        "has_type(Obj, 'http://www.ease-crc.org/ont/SOMA.owl#DesignedFurniture').")  # returns the instances of obj currently present
+    kb.prolog_client.all_solutions(
+        "triple(Obj, P, 'http://www.ease-crc.org/ont/SOMA.owl#DesignedFurniture').")  # returns the class names
+    # get all obj of type table and their robocup names
+    kb.prolog_client.all_solutions(
+        "has_type(Obj, soma:'Table'), triple(Obj, suturo:'hasRobocupName', Result).")
+    # all semantic map items
+    kb.prolog_client.all_solutions("has_urdf_name(Furniture, UrdfLink).")
+    # all robocup item names
+    kb.prolog_client.all_solutions("has_robocup_name(Furniture, RobocupName).")
+    # gets all shelf layers
+    kb.prolog_client.all_solutions("has_type(Obj, suturo:'ShelfLayer').")
+    # get predefined location
+    kb.prolog_client.all_solutions(f"predefined_origin_location(X, Y).")
+    # get predifined destination
+    kb.prolog_client.all_solutions(f"predefined_destination_location(X, Y).")
+    # get all fruits
+    kb.prolog_client.all_solutions(f"subclass_of(X, 'http://www.ease-crc.org/ont/SUTURO.owl#RoboCupFruits').")
+    # get obj of that instance by name
+    kb.prolog_client.all_solutions(f"what_object('living room', Obj), instance_of(Inst, Obj).")
+    # get all classes of obj name
+    kb.prolog_client.all_solutions("what_object_transitive('cup', Obj).")
+    # get pose of obj
+    kb.prolog_client.all_solutions("what_object_transitive('table', Obj), instance_of(Inst, Obj),"
+                                   " is_inside_of(Inst, Room), furniture_rel_pose(Inst, 'perceive', Pose).")
+    # get poses based on (hopefully) nlp names
+    kb.prolog_client.all_solutions(f"what_object_transitive('table', Obj), instance_of(Inst, Obj),"
+                                   f"what_object_transitive('living room', Room), instance_of(RoomInst, Room), "
+                                   f"is_inside_of(Inst, RoomInst), furniture_rel_pose(Inst, 'perceive', Pose).")
+
+    # triple(Object, soma:isOntopOf, Furniture) # check if obj is on top of shelf layer
+
+    # drop databases
+    # kb.prolog_client.all_solutions("drop_graph(user), tf_mem_clear, mng_drop(roslog, tf).")
+    # kb.prolog_client.all_solutions(f"reset_user_data.")
+
+```
