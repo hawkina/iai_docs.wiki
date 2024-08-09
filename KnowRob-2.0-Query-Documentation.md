@@ -10,6 +10,14 @@ For every query there are 4 points:
 
 Queries which are a combination of multiple ones, are prefixed with and (M) in the title and the title corresponds to the python function name. 
 
+The baseline for this documentation is this one: https://suturo.github.io/suturo_knowledge/planning-interface/
+This is the used KnowRob version: https://github.com/suturo/knowrob
+These are the necessary extensions/additions: https://github.com/SUTURO/suturo_knowledge/
+Map/Semantic map: https://github.com/SUTURO/suturo_resources/tree/robocup
+Launch file for map + semantic map (TODO: double check) https://github.com/SUTURO/suturo_resources/blob/robocup/suturo_bringup/launch/robocup_bringup.launch
+The launch file for KnowRob: https://github.com/SUTURO/suturo_knowledge/blob/robocup/suturo_knowledge/launch/suturo_knowledge.launch
+
+
 ***
 ## has_type
 returns the instance of a class (if available) given the iri from the ontology.
